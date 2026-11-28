@@ -1,0 +1,5 @@
+<?xml version="1.0" encoding="utf-8" standalone="no"?>
+<resources>
+    <string name="firestore_database_id" translatable="false">ai-studio-android-liveedge-0eb92b23-90e1-4ffe-b766-d78d17e7b5d9</string>
+    <string name="recaptcha_site_key" translatable="false">6LeWEzEuAAAAALFRtpSskGktDSgLCklsR2D0QBV6</string>
+</resources>

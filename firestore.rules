@@ -1,0 +1,154 @@
+rules_version = '2';
+service cloud.firestore {
+  match /databases/{database}/documents {
+
+    // Global default-deny safety net
+    match /{document=**} {
+      allow read, write: if false;
+    }
+
+    // Hardened reusable primitives
+    function isSignedIn() {
+      return request.auth != null;
+    }
+
+    function isValidId(id) {
+      return id is string && id.size() >= 1 && id.size() <= 128 && id.matches('^[a-zA-Z0-9_\\-]+$');
+    }
+
+    function incoming() {
+      return request.resource.data;
+    }
+
+    function existing() {
+      return resource.data;
+    }
+
+    function isValidComboHistoryRecord(data) {
+      return data.userId is string &&
+             data.userId.size() >= 1 &&
+             data.userId.size() <= 128 &&
+             data.userId == request.auth.uid &&
+             data.title is string &&
+             data.title.size() >= 1 &&
+             data.title.size() <= 120 &&
+             data.strategyTag is string &&
+             data.strategyTag.size() >= 1 &&
+             data.strategyTag.size() <= 80 &&
+             data.engineMode is string &&
+             (data.engineMode == 'MIXED_SGC_CROSS' ||
+              data.engineMode == 'APEX_CROSS_SPORT' ||
+              data.engineMode == 'LIVE_ONLY') &&
+             data.legCount is int &&
+             data.legCount >= 2 &&
+             data.legCount <= 4 &&
+             data.legsSummary is list &&
+             data.legsSummary.size() >= 2 &&
+             data.legsSummary.size() <= 4 &&
+             data.legsSummary[0] is string &&
+             data.legsSummary[0].size() >= 1 &&
+             data.legsSummary[0].size() <= 240 &&
+             data.sportsBadges is list &&
+             data.sportsBadges.size() >= 1 &&
+             data.sportsBadges.size() <= 4 &&
+             data.sportsBadges[0] is string &&
+             data.sportsBadges[0].size() >= 1 &&
+             data.sportsBadges[0].size() <= 16 &&
+             data.allocatedUnits is number &&
+             data.allocatedUnits > 0 &&
+             data.allocatedUnits <= 100 &&
+             data.combinedMultiplier is number &&
+             data.combinedMultiplier >= 1.5 &&
+             data.combinedMultiplier <= 50.0 &&
+             data.modelProjectedHitPct is number &&
+             data.modelProjectedHitPct >= 1.0 &&
+             data.modelProjectedHitPct <= 99.0 &&
+             data.sniperVerified is bool &&
+             data.outcomeStatus is string &&
+             (data.outcomeStatus == 'PENDING' ||
+              data.outcomeStatus == 'WON' ||
+              data.outcomeStatus == 'LOST') &&
+             data.netUnitsResult is number &&
+             data.netUnitsResult >= -100.0 &&
+             data.netUnitsResult <= 5000.0 &&
+             data.roiPct is number &&
+             data.roiPct >= -100.0 &&
+             data.roiPct <= 5000.0 &&
+             data.createdAt is timestamp &&
+             data.createdAt <= request.time &&
+             data.updatedAt is timestamp &&
+             data.updatedAt <= request.time;
+    }
+
+    match /users/{userId}/combo_history/{recordId} {
+      // List enforced via user-scoped wildcard without inspecting existing()
+      allow list: if isSignedIn() && request.auth.uid == userId;
+
+      allow get: if isSignedIn() &&
+                    request.auth.uid == userId &&
+                    isValidId(recordId);
+
+      allow create: if isSignedIn() &&
+                       request.auth.uid == userId &&
+                       isValidId(recordId) &&
+                       incoming().keys().hasAll([
+                         'userId',
+                         'title',
+                         'strategyTag',
+                         'engineMode',
+                         'legCount',
+                         'legsSummary',
+                         'sportsBadges',
+                         'allocatedUnits',
+                         'combinedMultiplier',
+                         'modelProjectedHitPct',
+                         'sniperVerified',
+                         'outcomeStatus',
+                         'netUnitsResult',
+                         'roiPct',
+                         'createdAt',
+                         'updatedAt'
+                       ]) &&
+                       incoming().keys().hasOnly([
+                         'userId',
+                         'title',
+                         'strategyTag',
+                         'engineMode',
+                         'legCount',
+                         'legsSummary',
+                         'sportsBadges',
+                         'allocatedUnits',
+                         'combinedMultiplier',
+                         'modelProjectedHitPct',
+                         'sniperVerified',
+                         'outcomeStatus',
+                         'netUnitsResult',
+                         'roiPct',
+                         'createdAt',
+                         'updatedAt'
+                       ]) &&
+                       incoming().outcomeStatus == 'PENDING' &&
+                       isValidComboHistoryRecord(incoming());
+
+      // Action: Settle PENDING recommendation as terminal WON or LOST
+      allow update: if isSignedIn() &&
+                       request.auth.uid == userId &&
+                       isValidId(recordId) &&
+                       isValidComboHistoryRecord(incoming()) &&
+                       existing().outcomeStatus == 'PENDING' &&
+                       (incoming().outcomeStatus == 'WON' || incoming().outcomeStatus == 'LOST') &&
+                       incoming().userId == existing().userId &&
+                       incoming().createdAt == existing().createdAt &&
+                       incoming().diff(existing()).affectedKeys().hasOnly([
+                         'outcomeStatus',
+                         'netUnitsResult',
+                         'roiPct',
+                         'updatedAt'
+                       ]);
+
+      allow delete: if isSignedIn() &&
+                       request.auth.uid == userId &&
+                       isValidId(recordId);
+    }
+  }
+}

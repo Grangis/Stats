@@ -1,0 +1,33 @@
+<resources>
+    <string name="app_name">ZeroBias Edge</string>
+    <string name="hero_subtitle">Wide-Spectrum +EV Engine • FanDuel Calibrated</string>
+    <string name="cd_hero_banner">Sports analytics arena and stadium telemetry backdrop</string>
+    <string name="cd_settings_button">Open Sniper API budget and sport expansion settings</string>
+    <string name="cd_notifications_button">Toggle live edge push notifications</string>
+    <string name="cd_refresh_live_edge">Refresh live ESPN &amp; FanDuel lines and recalculate parlays</string>
+    <string name="cd_close_sheet">Close panel</string>
+    <string name="label_last_synced">Synced %1$s</string>
+    <string name="label_syncing">Syncing live scoreboards &amp; FanDuel lines…</string>
+    <string name="label_sniper_credits">%1$d/%2$d Cr</string>
+    <string name="btn_more_sports">+ More Sports</string>
+    <string name="btn_refresh_live_edge">Refresh Picks</string>
+    <string name="btn_refreshing">Calculating +EV…</string>
+    <string name="btn_snipe_benchmark">Snipe FanDuel Odds (1 Cr)</string>
+    <string name="btn_sniped_verified">FanDuel Odds Verified</string>
+    <string name="btn_why_beats_5050">Why This Has +EV</string>
+    <string name="btn_hedge_final_leg">Hedge Final Leg</string>
+    <string name="mode_mixed">Mixed SGP + Cross</string>
+    <string name="mode_apex">Apex Cross-Sport</string>
+    <string name="mode_live_only">Live In-Play</string>
+    <string name="split_1x20">1x $20 Slip</string>
+    <string name="split_2x10">2x $10 Slips</string>
+    <string name="split_4x5">4x $5 Slips</string>
+    <string name="section_live_ticker">NFL &amp; NBA Priority Matchup Ticker</string>
+    <string name="section_combo_cards">+EV Session Parlay Slips</string>
+    <string name="section_cover_session">Cover Your Session (Freeroll Shield)</string>
+    <string name="subtitle_cover_session">High-floor +EV single lock or 2-leg anchor double to offset parlay risk</string>
+    <string name="empty_slate_title">No Active Matchups Found</string>
+    <string name="empty_slate_body">Enable additional leagues in + More Sports or switch from Live In-Play to Mixed SGP + Cross, then tap Refresh Picks.</string>
+    <string name="college_rule_badge">College Guard Active: Team Moneyline, Spread &amp; Totals Only (Zero Player Props)</string>
+    <string name="compliance_banner">Personal Edition: Wide-Spectrum +EV Portfolio • Calibrated to FanDuel American Odds.</string>
+</resources>

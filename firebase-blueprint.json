@@ -1,0 +1,103 @@
+{
+  "entities": {
+    "ComboHistoryRecord": {
+      "title": "ComboHistoryRecord",
+      "description": "A saved Zero-Bias 50/50 multi-leg combo recommendation tracked over time with settlement status, unit allocation, and ROI metrics.",
+      "type": "object",
+      "properties": {
+        "userId": {
+          "type": "string",
+          "description": "Authenticated Google user UID owning this historical combo record."
+        },
+        "title": {
+          "type": "string",
+          "description": "Display title of the recommended combo card."
+        },
+        "strategyTag": {
+          "type": "string",
+          "description": "Uppercase analytical strategy tag."
+        },
+        "engineMode": {
+          "type": "string",
+          "enum": ["MIXED_SGC_CROSS", "APEX_CROSS_SPORT", "LIVE_ONLY"],
+          "description": "Engine mode active when the combo was generated."
+        },
+        "legCount": {
+          "type": "integer",
+          "description": "Number of legs in the combo (2 to 4)."
+        },
+        "legsSummary": {
+          "type": "array",
+          "description": "Bounded list (2 to 4 strings) summarizing each leg's sport, matchup, and benchmark selection."
+        },
+        "sportsBadges": {
+          "type": "array",
+          "description": "Bounded list (1 to 4 strings) of sport badges represented in the combo."
+        },
+        "allocatedUnits": {
+          "type": "number",
+          "description": "Session units allocated to this recommendation (e.g. 5, 10, or 20)."
+        },
+        "combinedMultiplier": {
+          "type": "number",
+          "description": "Combined payout/return multiplier for the balanced 50/50 legs."
+        },
+        "modelProjectedHitPct": {
+          "type": "number",
+          "description": "Model estimated hit probability percentage at recommendation time."
+        },
+        "sniperVerified": {
+          "type": "boolean",
+          "description": "Whether live Sniper verification was executed on this card."
+        },
+        "outcomeStatus": {
+          "type": "string",
+          "enum": ["PENDING", "WON", "LOST"],
+          "description": "Settlement status; transitions once from PENDING to terminal WON or LOST."
+        },
+        "netUnitsResult": {
+          "type": "number",
+          "description": "Net units won or lost (0 while PENDING, positive on WON, negative on LOST)."
+        },
+        "roiPct": {
+          "type": "number",
+          "description": "Return on investment percentage for this slip (0 while PENDING)."
+        },
+        "createdAt": {
+          "type": "string",
+          "format": "date-time",
+          "description": "Server timestamp when recommendation was stored (clients must submit FieldValue.serverTimestamp())."
+        },
+        "updatedAt": {
+          "type": "string",
+          "format": "date-time",
+          "description": "Server timestamp of latest update (clients must submit FieldValue.serverTimestamp())."
+        }
+      },
+      "required": [
+        "userId",
+        "title",
+        "strategyTag",
+        "engineMode",
+        "legCount",
+        "legsSummary",
+        "sportsBadges",
+        "allocatedUnits",
+        "combinedMultiplier",
+        "modelProjectedHitPct",
+        "sniperVerified",
+        "outcomeStatus",
+        "netUnitsResult",
+        "roiPct",
+        "createdAt",
+        "updatedAt"
+      ]
+    }
+  },
+  "firestore": {
+    "/users/{userId}/combo_history/{recordId}": {
+      "schema": "ComboHistoryRecord",
+      "description": "Per-user subcollection storing historical combo recommendations and their settled W/L performance."
+    }
+  }
+}

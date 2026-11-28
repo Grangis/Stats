@@ -1,0 +1,6 @@
+{
+  "name": "ZeroBias Edge",
+  "description": "Zero-bias multi-sport 50/50 statistical combo engine with live ESPN telemetry, stadium weather, and Gemini grounded search.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}
